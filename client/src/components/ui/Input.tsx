@@ -3,7 +3,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import styles from './Input.module.css'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label: string
+  label?: string
   error?: string
 }
 
@@ -11,7 +11,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, type, className, id, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState(false)
     const isPassword = type === 'password'
-    const inputId = id ?? label.toLowerCase().replace(/\s+/g, '-')
+    const inputId = id ?? (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined)
 
     const inputClasses = [
       styles.input,
@@ -22,9 +22,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div className={styles.wrapper}>
-        <label htmlFor={inputId} className={styles.label}>
-          {label}
-        </label>
+        {label && (
+          <label htmlFor={inputId} className={styles.label}>
+            {label}
+          </label>
+        )}
         <div className={styles.inputWrapper}>
           <input
             ref={ref}
