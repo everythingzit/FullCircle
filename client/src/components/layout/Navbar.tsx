@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
+import NotificationBell from './NotificationBell'
 import styles from './Navbar.module.css'
 
 function Avatar({ name }: { name: string }) {
@@ -57,6 +58,7 @@ export default function Navbar() {
         <div className={styles.authArea}>
           {session ? (
             <>
+              <NotificationBell />
               <Link to="/profile" className={styles.profileBtn}>
                 <Avatar name={profile?.display_name ?? profile?.email ?? ''} />
                 <span className={styles.profileName}>
