@@ -6,5 +6,6 @@
 .env.production.local
 .env*.local
 
-# Do NOT ignore the example file (safe to commit as a template)
+Claude.md
+Supabase.md
 !.env.example
