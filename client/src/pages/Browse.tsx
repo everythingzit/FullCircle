@@ -79,6 +79,7 @@ export default function Browse() {
     <PageWrapper>
       <div className={styles.header}>
         <h1 className={styles.heading}>Browse listings</h1>
+        <p className={styles.subheading}>Bid on pre-loved clothes. Every sale supports a local charity.</p>
       </div>
 
       <ListingFilters

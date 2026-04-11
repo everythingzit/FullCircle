@@ -273,7 +273,7 @@ function DonationMiniCard({ donation }: { donation: DonationRow }) {
       <div className={styles.miniInfo}>
         <p className={styles.miniTitle}>{l?.title ?? 'Donated item'}</p>
         <p className={styles.miniMeta}>
-          {donation.charity?.name ?? '—'}
+          {donation.charity?.name ?? 'Unknown charity'}
         </p>
         <span className={styles.statusPill + ' ' + styles.pillEnded}>Donated</span>
       </div>

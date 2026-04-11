@@ -121,7 +121,7 @@ export default function Sell() {
         />
       </div>
       <p className={styles.stepLabel}>
-        Step {step} of {STEPS.length} — {STEPS[step - 1]}
+        Step {step} of {STEPS.length}: {STEPS[step - 1]}
       </p>
 
       <form onSubmit={handleSubmit} className={styles.form}>

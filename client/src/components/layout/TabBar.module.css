@@ -39,7 +39,13 @@
 }
 
 .tabActive {
-  color: var(--color-text-primary);
+  color: var(--color-black);
+}
+
+.tabActive .tabIcon {
+  background: var(--color-yellow);
+  border-radius: var(--radius-md);
+  padding: 4px 12px;
 }
 
 .tabIcon {
@@ -51,7 +57,7 @@
 
 .tabLabel {
   font-size: 10px;
-  font-weight: var(--font-medium);
+  font-weight: var(--font-semibold);
   letter-spacing: 0.01em;
   line-height: 1;
 }

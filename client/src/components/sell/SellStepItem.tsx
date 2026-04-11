@@ -38,7 +38,7 @@ export default function SellStepItem({ state, update, errors, hidePricing = fals
           className={[styles.textarea, errors.description ? styles.textareaError : ''].filter(Boolean).join(' ')}
           value={state.description}
           onChange={e => update('description', e.target.value)}
-          placeholder="Describe the item — brand, colour, fit, any wear or damage…"
+          placeholder="Describe the item: brand, colour, fit, any wear or damage…"
           rows={4}
         />
       </div>

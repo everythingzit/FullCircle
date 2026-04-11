@@ -98,7 +98,7 @@ export default function Donate() {
       return
     }
 
-    addToast('Donation submitted — thank you!', 'success')
+    addToast('Donation submitted. Thank you!', 'success')
     navigate('/browse')
   }
 
@@ -113,7 +113,7 @@ export default function Donate() {
         />
       </div>
       <p className={styles.stepLabel}>
-        Step {step} of {STEPS.length} — {STEPS[step - 1]}
+        Step {step} of {STEPS.length}: {STEPS[step - 1]}
       </p>
 
       <form onSubmit={handleSubmit} className={styles.form}>

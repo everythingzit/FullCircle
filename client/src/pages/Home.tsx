@@ -15,7 +15,7 @@ const HOW_IT_WORKS = [
   {
     icon: ShoppingBag,
     title: 'List your item',
-    body: 'Upload a photo, describe your piece, pick a charity you care about, and set a starting price — takes under 2 minutes.',
+    body: 'Upload a photo, describe your piece, pick a charity you care about, and set a starting price. Takes under 2 minutes.',
   },
   {
     icon: Award,
@@ -45,7 +45,7 @@ export default function Home() {
             someone's new start.
           </h1>
           <p className={styles.heroSub}>
-            FullCircle connects sellers with buyers — and every piece that doesn't sell goes straight
+            FullCircle connects sellers with buyers, and every piece that doesn't sell goes straight
             to a charity of your choice. Fashion meets giving.
           </p>
           <div className={styles.heroCtas}>
@@ -68,7 +68,7 @@ export default function Home() {
 
         <div className={styles.heroVisual}>
           <div className={styles.heroCard}>
-            <div className={styles.heroCardPhoto} />
+            <img src="/cargo.jpg" alt="Cargo pants" className={styles.heroCardPhoto} />
             <div className={styles.heroCardInfo}>
               <div className={styles.heroCardTitle} />
               <div className={styles.heroCardMeta} />
@@ -76,7 +76,7 @@ export default function Home() {
                 <span className={styles.heroCardBidLabel}>Current bid</span>
                 <span className={styles.heroCardBidAmount}>CA$42</span>
               </div>
-              <div className={styles.heroCardTimer}>⏱ 1h 24m left</div>
+              <div className={styles.heroCardTimer}>1h 24m left</div>
             </div>
           </div>
           <div className={styles.heroBadge}>
@@ -147,7 +147,7 @@ export default function Home() {
         <div className={styles.sectionInner}>
           <h2 className={styles.ctaHeading}>Ready to make a difference?</h2>
           <p className={styles.ctaSub}>
-            List something you no longer need — or find your next favourite piece.
+            List something you no longer need, or find your next favourite piece.
           </p>
           <div className={styles.heroCtas}>
             <Link to={session ? '/sell' : '/signup'} className={styles.ctaPrimary}>

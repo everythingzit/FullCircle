@@ -17,7 +17,7 @@
 .preview {
   position: relative;
   aspect-ratio: 3 / 4;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--color-surface);
 }
@@ -53,7 +53,7 @@
 .addBtn {
   aspect-ratio: 3 / 4;
   border: 1.5px dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   align-items: center;

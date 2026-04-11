@@ -12,9 +12,9 @@
 
 .label {
   font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-weight: var(--font-semibold);
   color: var(--color-text-primary);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .row {
@@ -31,7 +31,7 @@
   width: 100%;
   padding: var(--space-3) var(--space-4);
   border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   color: var(--color-text-primary);
@@ -57,7 +57,7 @@
   width: 100%;
   padding: 0 var(--space-4);
   border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   color: var(--color-text-primary);
@@ -100,7 +100,7 @@
   height: 48px;
   padding: 0 var(--space-4) 0 28px;
   border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   color: var(--color-text-primary);

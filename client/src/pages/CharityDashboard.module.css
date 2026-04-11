@@ -57,7 +57,7 @@
 .statNum {
   font-size: var(--text-3xl);
   font-weight: var(--font-bold);
-  color: var(--color-text-primary);
+  color: var(--color-black);
   letter-spacing: -0.03em;
   line-height: 1;
 }

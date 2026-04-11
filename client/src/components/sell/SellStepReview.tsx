@@ -24,7 +24,7 @@ export default function SellStepReview({ state, loading, error }: Props) {
     ? `${state.pickupDay.charAt(0).toUpperCase() + state.pickupDay.slice(1)}, ${state.pickupTimeWindow}`
     : state.pickupDay
     ? state.pickupDay.charAt(0).toUpperCase() + state.pickupDay.slice(1)
-    : '—'
+    : 'Not set'
 
   return (
     <div className={styles.wrapper}>
@@ -53,7 +53,7 @@ export default function SellStepReview({ state, loading, error }: Props) {
 
           <div className={styles.row}>
             <span className={styles.rowLabel}>Benefiting</span>
-            <span className={styles.rowValue}>{charity?.name ?? '—'}</span>
+            <span className={styles.rowValue}>{charity?.name ?? 'Not selected'}</span>
           </div>
           <div className={styles.row}>
             <span className={styles.rowLabel}>Pickup</span>

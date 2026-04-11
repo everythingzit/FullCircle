@@ -22,7 +22,7 @@ export default function DonateStepReview({ state, loading, error }: Props) {
     ? `${state.pickupDay.charAt(0).toUpperCase() + state.pickupDay.slice(1)}, ${state.pickupTimeWindow}`
     : state.pickupDay
     ? state.pickupDay.charAt(0).toUpperCase() + state.pickupDay.slice(1)
-    : '—'
+    : 'Not set'
 
   return (
     <div className={styles.wrapper}>
@@ -51,7 +51,7 @@ export default function DonateStepReview({ state, loading, error }: Props) {
 
           <div className={styles.row}>
             <span className={styles.rowLabel}>Donating to</span>
-            <span className={styles.rowValue}>{charity?.name ?? '—'}</span>
+            <span className={styles.rowValue}>{charity?.name ?? 'Not selected'}</span>
           </div>
           <div className={styles.row}>
             <span className={styles.rowLabel}>Pickup</span>
@@ -59,7 +59,7 @@ export default function DonateStepReview({ state, loading, error }: Props) {
           </div>
           <div className={styles.row}>
             <span className={styles.rowLabel}>Bidding</span>
-            <span className={styles.rowValue}>Skipped — direct donation</span>
+            <span className={styles.rowValue}>Skipped (direct donation)</span>
           </div>
         </div>
       </div>
@@ -72,7 +72,7 @@ export default function DonateStepReview({ state, loading, error }: Props) {
       </Button>
 
       <p className={styles.note}>
-        Your item goes directly to {charity?.name ?? 'your chosen charity'} — no auction, no waiting.
+        Your item goes directly to {charity?.name ?? 'your chosen charity'}. No auction, no waiting.
       </p>
     </div>
   )

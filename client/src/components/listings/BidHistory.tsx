@@ -22,7 +22,7 @@ export default function BidHistory({ bids, currentUserId }: BidHistoryProps) {
   if (sorted.length === 0) {
     return (
       <div className={styles.empty}>
-        No bids yet — be the first.
+        No bids yet. Be the first.
       </div>
     )
   }

@@ -7,6 +7,14 @@
   font-weight: var(--font-bold);
   color: var(--color-text-primary);
   letter-spacing: -0.03em;
+  margin: 0 0 var(--space-2);
+}
+
+.subheading {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  font-weight: var(--font-medium);
+  margin: 0;
 }
 
 @media (max-width: 768px) {

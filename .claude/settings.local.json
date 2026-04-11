@@ -6,7 +6,8 @@
       "Read(//tmp/**)",
       "Bash(node:*)",
       "Bash(git add:*)",
-      "Bash(git commit -m ':*)"
+      "Bash(git commit -m ':*)",
+      "Bash(curl:*)"
     ]
   }
 }
