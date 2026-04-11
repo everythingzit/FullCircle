@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { ArrowLeft, Shirt, User } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
+import { useToast } from '../contexts/ToastContext'
 import { CONDITION_LABELS, CATEGORY_LABELS } from '../constants/listings'
 import type { ItemCategory, ItemCondition, ListingStatus } from '../types'
 import PageWrapper from '../components/layout/PageWrapper'
@@ -40,9 +41,11 @@ export default function ListingDetail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { user } = useAuth()
+  const { addToast } = useToast()
   const [listing, setListing] = useState<DetailListing | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  const listingRef = useRef<DetailListing | null>(null)
 
   const load = useCallback(async () => {
     if (!id) return
@@ -62,12 +65,44 @@ export default function ListingDetail() {
     if (error || !data) {
       setNotFound(true)
     } else {
-      setListing(data as unknown as DetailListing)
+      const detail = data as unknown as DetailListing
+      setListing(detail)
+      listingRef.current = detail
     }
     setLoading(false)
   }, [id])
 
   useEffect(() => { load() }, [load])
+
+  // Realtime: listen for new bids on this listing
+  useEffect(() => {
+    if (!id) return
+    const channel = supabase
+      .channel(`bids:listing:${id}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'bids', filter: `listing_id=eq.${id}` },
+        (payload) => {
+          const incoming = payload.new as { bidder_id: string; amount: number }
+          // Outbid check: if current user had a bid and someone else just outbid them
+          if (user && incoming.bidder_id !== user.id) {
+            const prev = listingRef.current
+            const hadBid = prev?.bids.some(b => b.bidder_id === user.id) ?? false
+            if (hadBid) addToast("You've been outbid!", 'warning')
+          }
+          load()
+        }
+      )
+      .subscribe()
+
+    return () => { supabase.removeChannel(channel) }
+  }, [id, user, load, addToast])
+
+  const handleExpire = useCallback(async () => {
+    if (!id) return
+    await supabase.rpc('finalize_listing', { p_listing_id: id })
+    load()
+  }, [id, load])
 
   if (loading) return <ListingDetailSkeleton />
 
@@ -142,6 +177,7 @@ export default function ListingDetail() {
             ended={ended}
             onBidPlaced={load}
             onDonateDirectly={() => navigate('/browse')}
+            onExpire={handleExpire}
           />
 
           <div className={styles.seller}>

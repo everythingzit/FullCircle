@@ -16,6 +16,7 @@ interface BidSectionProps {
   charityName: string
   onBidPlaced: () => void
   onDonateDirectly: () => void
+  onExpire?: () => void
   ended: boolean
 }
 
@@ -28,6 +29,7 @@ export default function BidSection({
   charityName,
   onBidPlaced,
   onDonateDirectly,
+  onExpire,
   ended,
 }: BidSectionProps) {
   const { user } = useAuth()
@@ -95,7 +97,7 @@ export default function BidSection({
     <div className={styles.section}>
       <div className={styles.countdown}>
         <Clock size={15} />
-        <CountdownTimer endsAt={bidEndsAt} className={styles.countdownText} />
+        <CountdownTimer endsAt={bidEndsAt} className={styles.countdownText} onExpire={onExpire} />
       </div>
 
       <div className={styles.currentBid}>
