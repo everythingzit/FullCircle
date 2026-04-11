@@ -8,9 +8,10 @@ interface Props {
   state: SellFormState
   update: (key: keyof SellFormState, value: unknown) => void
   errors: Partial<Record<keyof SellFormState, string>>
+  hidePricing?: boolean
 }
 
-export default function SellStepItem({ state, update, errors }: Props) {
+export default function SellStepItem({ state, update, errors, hidePricing = false }: Props) {
   return (
     <div className={styles.form}>
       <div className={styles.field}>
@@ -88,21 +89,23 @@ export default function SellStepItem({ state, update, errors }: Props) {
           {errors.condition && <span className={styles.errorMsg}>{errors.condition}</span>}
         </div>
 
-        <div className={styles.field}>
-          <label className={styles.label}>Starting price (CAD)</label>
-          <div className={styles.priceWrapper}>
-            <span className={styles.priceSymbol}>$</span>
-            <input
-              type="number"
-              className={styles.priceInput}
-              value={state.startingPrice}
-              onChange={e => update('startingPrice', e.target.value)}
-              min="0"
-              step="0.50"
-              placeholder="0"
-            />
+        {!hidePricing && (
+          <div className={styles.field}>
+            <label className={styles.label}>Starting price (CAD)</label>
+            <div className={styles.priceWrapper}>
+              <span className={styles.priceSymbol}>$</span>
+              <input
+                type="number"
+                className={styles.priceInput}
+                value={state.startingPrice}
+                onChange={e => update('startingPrice', e.target.value)}
+                min="0"
+                step="0.50"
+                placeholder="0"
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   )

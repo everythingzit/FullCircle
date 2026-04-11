@@ -1,5 +1,11 @@
 .main {
-  padding-bottom: calc(var(--tab-bar-height) + var(--space-8));
+  padding-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding-bottom: calc(var(--tab-bar-height) + var(--space-6));
+  }
 }
 
 /* Hero */

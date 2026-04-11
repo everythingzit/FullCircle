@@ -117,7 +117,7 @@ export default function Donate() {
       </p>
 
       <form onSubmit={handleSubmit} className={styles.form}>
-        {step === 1 && <SellStepItem state={form} update={update} errors={errors} />}
+        {step === 1 && <SellStepItem state={form} update={update} errors={errors} hidePricing />}
         {step === 2 && <SellStepCharity state={form} update={update} errors={errors} />}
         {step === 3 && <DonateStepReview state={form} loading={submitting} error={submitError} />}
 
