@@ -10,6 +10,7 @@ import PageWrapper from '../components/layout/PageWrapper'
 import CharityInfoCard from '../components/listings/CharityInfoCard'
 import BidSection from '../components/listings/BidSection'
 import BidHistory from '../components/listings/BidHistory'
+import PickupTracker from '../components/listings/PickupTracker'
 import styles from './ListingDetail.module.css'
 
 type DetailListing = {
@@ -46,6 +47,11 @@ export default function ListingDetail() {
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const listingRef = useRef<DetailListing | null>(null)
+  const [pickup, setPickup] = useState<{
+    status: 'pending' | 'scheduled' | 'collected'
+    scheduled_date: string | null
+    collected_at: string | null
+  } | null>(null)
 
   const load = useCallback(async () => {
     if (!id) return
@@ -103,6 +109,17 @@ export default function ListingDetail() {
     await supabase.rpc('finalize_listing', { p_listing_id: id })
     load()
   }, [id, load])
+
+  // Fetch pickup record once listing has ended
+  useEffect(() => {
+    if (!listing || listing.status === 'active') return
+    supabase
+      .from('pickups')
+      .select('status, scheduled_date, collected_at')
+      .eq('listing_id', listing.id)
+      .maybeSingle()
+      .then(({ data }) => setPickup(data as typeof pickup))
+  }, [listing])
 
   if (loading) return <ListingDetailSkeleton />
 
@@ -179,6 +196,15 @@ export default function ListingDetail() {
             onDonateDirectly={() => navigate('/browse')}
             onExpire={handleExpire}
           />
+
+          {ended && pickup && listing.status !== 'active' && (
+            <PickupTracker
+              listingStatus={listing.status as 'sold' | 'donated' | 'direct_donated'}
+              pickupStatus={pickup.status}
+              scheduledDate={pickup.scheduled_date}
+              charityName={listing.charity.name}
+            />
+          )}
 
           <div className={styles.seller}>
             <div className={styles.sellerAvatar}>
