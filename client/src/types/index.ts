@@ -1,97 +1,45 @@
-export type UserRole = 'user' | 'charity_rep'
+import type { Database } from './database'
 
-export type ItemCategory =
-  | 'tops'
-  | 'bottoms'
-  | 'dresses'
-  | 'outerwear'
-  | 'shoes'
-  | 'accessories'
-  | 'bags'
-  | 'other'
+type Tables = Database['public']['Tables']
+type Enums  = Database['public']['Enums']
 
+// Row types (what you get back from a SELECT)
+export type Profile  = Tables['profiles']['Row']
+export type Charity  = Tables['charities']['Row']
+export type Listing  = Tables['listings']['Row']
+export type Bid      = Tables['bids']['Row']
+export type Donation = Tables['donations']['Row']
+export type Pickup   = Tables['pickups']['Row']
+
+// Insert types (what you send on INSERT)
+export type InsertProfile  = Tables['profiles']['Insert']
+export type InsertCharity  = Tables['charities']['Insert']
+export type InsertListing  = Tables['listings']['Insert']
+export type InsertBid      = Tables['bids']['Insert']
+export type InsertDonation = Tables['donations']['Insert']
+export type InsertPickup   = Tables['pickups']['Insert']
+
+// Update types (what you send on UPDATE)
+export type UpdateProfile = Tables['profiles']['Update']
+export type UpdateListing = Tables['listings']['Update']
+export type UpdatePickup  = Tables['pickups']['Update']
+
+// Enum types
+export type UserRole      = Enums['user_role']
+export type ItemCategory  = Enums['item_category']
+export type ItemCondition = Enums['item_condition']
+export type ListingStatus = Enums['listing_status']
+export type PickupStatus  = Enums['pickup_status']
+
+// Item sizes (not a DB enum — stored as text)
 export type ItemSize =
   | 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL'
   | 'One Size'
   | '36' | '37' | '38' | '39' | '40' | '41' | '42' | '43' | '44' | '45'
 
-export type ItemCondition =
-  | 'new_with_tags'
-  | 'like_new'
-  | 'good'
-  | 'fair'
-
-export type ListingStatus =
-  | 'active'
-  | 'sold'
-  | 'donated'
-  | 'direct_donated'
-
-export type PickupStatus =
-  | 'pending'
-  | 'scheduled'
-  | 'collected'
-
-export interface Profile {
-  id: string
-  email: string
-  display_name: string | null
-  avatar_url: string | null
-  role: UserRole
-  created_at: string
-}
-
-export interface Charity {
-  id: string
-  name: string
-  description: string
-  logo_url: string | null
-  city: string
-  pickup_days: string[]
-  is_active: boolean
-}
-
-export interface Listing {
-  id: string
-  seller_id: string
-  charity_id: string
-  title: string
-  description: string
-  category: ItemCategory
-  size: ItemSize
-  condition: ItemCondition
-  photo_urls: string[]
-  starting_price: number
-  current_highest_bid: number | null
-  bid_ends_at: string
-  status: ListingStatus
-  pickup_day: string | null
-  pickup_time_window: string | null
-  created_at: string
-}
-
-export interface Bid {
-  id: string
-  listing_id: string
-  bidder_id: string
-  amount: number
-  created_at: string
-}
-
-export interface Donation {
-  id: string
-  listing_id: string
-  donor_id: string
-  charity_id: string
-  created_at: string
-}
-
-export interface Pickup {
-  id: string
-  listing_id: string
-  charity_id: string
-  status: PickupStatus
-  scheduled_date: string | null
-  collected_at: string | null
-  created_at: string
+// Listing with joined relations (used in UI queries)
+export type ListingWithDetails = Listing & {
+  seller: Pick<Profile, 'id' | 'display_name' | 'avatar_url'>
+  charity: Pick<Charity, 'id' | 'name' | 'logo_url' | 'city'>
+  bids: Bid[]
 }
