@@ -1,0 +1,22 @@
+.wrapper {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-padding-x);
+}
+
+.narrow {
+  max-width: 720px;
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    padding: var(--space-8) var(--page-padding-x-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    padding: var(--space-12) var(--page-padding-x-lg);
+  }
+}

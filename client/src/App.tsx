@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
+import MainLayout from './components/layout/MainLayout'
 import ProtectedRoute from './components/auth/ProtectedRoute'
 import './App.css'
 
@@ -14,30 +15,33 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 
 const router = createBrowserRouter([
-  { path: '/',             element: <Home /> },
-  { path: '/browse',       element: <Browse /> },
-  { path: '/listings/:id', element: <ListingDetail /> },
-  { path: '/login',        element: <Login /> },
-  { path: '/signup',       element: <Signup /> },
-  { path: '/sell',         element: <ProtectedRoute><Sell /></ProtectedRoute> },
-  { path: '/donate',       element: <ProtectedRoute><Donate /></ProtectedRoute> },
-  { path: '/profile',      element: <ProtectedRoute><Profile /></ProtectedRoute> },
+  { path: '/login',  element: <Login /> },
+  { path: '/signup', element: <Signup /> },
   {
-    path: '/charity',
-    element: (
-      <ProtectedRoute requiredRole="charity_rep">
-        <CharityDashboard />
-      </ProtectedRoute>
-    ),
+    element: <MainLayout />,
+    children: [
+      { path: '/',             element: <Home /> },
+      { path: '/browse',       element: <Browse /> },
+      { path: '/listings/:id', element: <ListingDetail /> },
+      { path: '/sell',         element: <ProtectedRoute><Sell /></ProtectedRoute> },
+      { path: '/donate',       element: <ProtectedRoute><Donate /></ProtectedRoute> },
+      { path: '/profile',      element: <ProtectedRoute><Profile /></ProtectedRoute> },
+      {
+        path: '/charity',
+        element: (
+          <ProtectedRoute requiredRole="charity_rep">
+            <CharityDashboard />
+          </ProtectedRoute>
+        ),
+      },
+    ],
   },
 ])
 
 export default function App() {
   return (
     <AuthProvider>
-      <div className="app">
-        <RouterProvider router={router} />
-      </div>
+      <RouterProvider router={router} />
     </AuthProvider>
   )
 }
