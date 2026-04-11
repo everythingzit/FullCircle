@@ -37,9 +37,13 @@ export type ItemSize =
   | 'One Size'
   | '36' | '37' | '38' | '39' | '40' | '41' | '42' | '43' | '44' | '45'
 
-// Listing with joined relations (used in UI queries)
-export type ListingWithDetails = Listing & {
+// Listing card shape (browse page — no bids needed)
+export type ListingPreview = Listing & {
   seller: Pick<Profile, 'id' | 'display_name' | 'avatar_url'>
   charity: Pick<Charity, 'id' | 'name' | 'logo_url' | 'city'>
+}
+
+// Listing with joined relations (detail page — includes bids)
+export type ListingWithDetails = ListingPreview & {
   bids: Bid[]
 }
