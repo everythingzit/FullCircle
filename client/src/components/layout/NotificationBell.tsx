@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Bell } from 'lucide-react'
+import { Bell, Zap, Trophy, Package } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import { formatTimeAgo } from '../../lib/utils'
@@ -142,9 +142,9 @@ export default function NotificationBell() {
   }
 
   const iconForType = (type: Notif['type']) => {
-    if (type === 'outbid') return '⚡'
-    if (type === 'won') return '🏆'
-    return '📦'
+    if (type === 'outbid') return <Zap size={14} strokeWidth={2} />
+    if (type === 'won') return <Trophy size={14} strokeWidth={2} />
+    return <Package size={14} strokeWidth={2} />
   }
 
   return (
