@@ -33,12 +33,12 @@ export default function BidHistory({ bids, currentUserId }: BidHistoryProps) {
         const isYou = bid.bidder_id === currentUserId
         const name = isYou
           ? 'You'
-          : bid.bidder?.display_name ?? 'Anonymous'
+          : (bid.bidder?.display_name || 'Anonymous')
 
         return (
           <div key={bid.id} className={styles.row}>
             <div className={styles.rowLeft}>
-              <div className={styles.avatar}>{name[0].toUpperCase()}</div>
+              <div className={styles.avatar}>{(name[0] ?? '?').toUpperCase()}</div>
               <div>
                 <span className={styles.bidder}>
                   {name}

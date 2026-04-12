@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import { useToast } from '../contexts/ToastContext'
-import { SELL_FORM_DEFAULT, type SellFormState } from '../components/sell/types'
+import {
+  SELL_FORM_DEFAULT,
+  validateStep1, validateStep2,
+  type SellFormState, type StepErrors,
+} from '../components/sell/types'
 import PageWrapper from '../components/layout/PageWrapper'
 import Button from '../components/ui/Button'
 import SellStepItem from '../components/sell/SellStepItem'
@@ -12,24 +16,6 @@ import DonateStepReview from '../components/sell/DonateStepReview'
 import styles from './Sell.module.css'
 
 const STEPS = ['Item details', 'Choose charity', 'Review']
-
-type StepErrors = Partial<Record<keyof SellFormState, string>>
-
-function validateStep1(f: SellFormState): StepErrors {
-  const e: StepErrors = {}
-  if (!f.title.trim()) e.title = 'Title is required'
-  if (!f.category)     e.category = 'Category is required'
-  if (!f.size)         e.size = 'Size is required'
-  if (!f.condition)    e.condition = 'Condition is required'
-  return e
-}
-
-function validateStep2(f: SellFormState): StepErrors {
-  const e: StepErrors = {}
-  if (!f.charityId) e.charityId = 'Please select a charity'
-  if (!f.dropOff && !f.pickupDay) e.pickupDay = 'Select a pickup day or choose drop-off'
-  return e
-}
 
 export default function Donate() {
   const { user } = useAuth()

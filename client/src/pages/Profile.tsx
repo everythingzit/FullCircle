@@ -57,7 +57,12 @@ export default function Profile() {
         .select('id, title, category, size, photo_urls, status, bid_ends_at, current_highest_bid, starting_price')
         .eq('seller_id', user.id)
         .order('created_at', { ascending: false })
-        .then(({ data }) => { setListings((data as ListingRow[]) ?? []); setTabLoading(false) })
+        .limit(50)
+        .then(({ data, error }) => {
+          if (error) addToast('Failed to load listings.', 'error')
+          setListings((data as ListingRow[]) ?? [])
+          setTabLoading(false)
+        })
 
     } else if (tab === 'bids') {
       supabase
@@ -65,7 +70,12 @@ export default function Profile() {
         .select('id, amount, created_at, listing:listings(id, title, photo_urls, status, bid_ends_at, current_highest_bid)')
         .eq('bidder_id', user.id)
         .order('created_at', { ascending: false })
-        .then(({ data }) => { setBids((data as unknown as BidRow[]) ?? []); setTabLoading(false) })
+        .limit(50)
+        .then(({ data, error }) => {
+          if (error) addToast('Failed to load bids.', 'error')
+          setBids((data as unknown as BidRow[]) ?? [])
+          setTabLoading(false)
+        })
 
     } else if (tab === 'donations') {
       supabase
@@ -73,16 +83,21 @@ export default function Profile() {
         .select('id, created_at, listing:listings(id, title, photo_urls, category, size), charity:charities(name)')
         .eq('donor_id', user.id)
         .order('created_at', { ascending: false })
-        .then(({ data }) => { setDonations((data as unknown as DonationRow[]) ?? []); setTabLoading(false) })
+        .limit(50)
+        .then(({ data, error }) => {
+          if (error) addToast('Failed to load donations.', 'error')
+          setDonations((data as unknown as DonationRow[]) ?? [])
+          setTabLoading(false)
+        })
 
     } else if (tab === 'won') {
       supabase
         .from('listings')
         .select('id, title, category, size, photo_urls, status, bid_ends_at, current_highest_bid, starting_price')
         .eq('status', 'sold')
-        .then(async ({ data: soldListings }) => {
+        .then(async ({ data: soldListings, error }) => {
+          if (error) { addToast('Failed to load won items.', 'error'); setTabLoading(false); return }
           if (!soldListings?.length) { setWon([]); setTabLoading(false); return }
-          // Filter to listings where the user placed the highest bid
           const ids = soldListings.map(l => l.id)
           const { data: topBids } = await supabase
             .from('bids')
@@ -91,7 +106,6 @@ export default function Profile() {
             .eq('bidder_id', user.id)
             .order('amount', { ascending: false })
           const wonIds = new Set(topBids?.map(b => b.listing_id) ?? [])
-          // Keep only listings where user has a bid AND it matches highest bid
           const wonListings = (soldListings as ListingRow[]).filter(l =>
             wonIds.has(l.id) &&
             topBids?.find(b => b.listing_id === l.id)?.amount === l.current_highest_bid

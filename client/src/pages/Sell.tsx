@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
-import { SELL_FORM_DEFAULT, type SellFormState } from '../components/sell/types'
+import {
+  SELL_FORM_DEFAULT, AUCTION_DURATION_MS,
+  validateStep1, validateStep2,
+  type SellFormState, type StepErrors,
+} from '../components/sell/types'
 import type { ItemCategory, ItemCondition } from '../types'
 import PageWrapper from '../components/layout/PageWrapper'
 import Button from '../components/ui/Button'
@@ -13,24 +17,6 @@ import SellStepReview from '../components/sell/SellStepReview'
 import styles from './Sell.module.css'
 
 const STEPS = ['Item details', 'Choose charity', 'Review']
-
-type StepErrors = Partial<Record<keyof SellFormState, string>>
-
-function validateStep1(f: SellFormState): StepErrors {
-  const e: StepErrors = {}
-  if (!f.title.trim()) e.title = 'Title is required'
-  if (!f.category)     e.category = 'Category is required'
-  if (!f.size)         e.size = 'Size is required'
-  if (!f.condition)    e.condition = 'Condition is required'
-  return e
-}
-
-function validateStep2(f: SellFormState): StepErrors {
-  const e: StepErrors = {}
-  if (!f.charityId) e.charityId = 'Please select a charity'
-  if (!f.dropOff && !f.pickupDay) e.pickupDay = 'Select a pickup day or choose drop-off'
-  return e
-}
 
 export default function Sell() {
   const { user } = useAuth()
@@ -78,7 +64,7 @@ export default function Sell() {
       }
     }
 
-    const bidEndsAt = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString()
+    const bidEndsAt = new Date(Date.now() + AUCTION_DURATION_MS).toISOString()
 
     const { data, error } = await supabase
       .from('listings')

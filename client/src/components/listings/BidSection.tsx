@@ -65,7 +65,14 @@ export default function BidSection({
     setLoading(false)
 
     if (error) {
-      setError('Could not place bid. Please try again.')
+      const msg = error.message?.toLowerCase() ?? ''
+      if (msg.includes('outbid') || msg.includes('higher')) {
+        setError('Someone just outbid you. Refresh to see the latest price.')
+      } else if (msg.includes('ended') || msg.includes('closed')) {
+        setError('Bidding has ended for this listing.')
+      } else {
+        setError('Could not place bid. Please try again.')
+      }
       return
     }
 

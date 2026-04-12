@@ -1,3 +1,4 @@
+import { useMemo, useEffect } from 'react'
 import { Shirt } from 'lucide-react'
 import { CHARITIES } from '../../constants/charities'
 import { CATEGORY_LABELS, CONDITION_LABELS } from '../../constants/listings'
@@ -15,8 +16,17 @@ interface Props {
 
 export default function SellStepReview({ state, loading, error }: Props) {
   const charity = CHARITIES.find(c => c.id === state.charityId)
-  const previewUrl = state.photos[0] ? URL.createObjectURL(state.photos[0]) : null
   const startingPrice = parseFloat(state.startingPrice) || 0
+
+  const previewUrl = useMemo(
+    () => state.photos[0] ? URL.createObjectURL(state.photos[0]) : null,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state.photos[0]]
+  )
+
+  useEffect(() => {
+    return () => { if (previewUrl) URL.revokeObjectURL(previewUrl) }
+  }, [previewUrl])
 
   const pickupInfo = state.dropOff
     ? 'I will drop it off'

@@ -33,7 +33,7 @@ export default function NotificationBell() {
   const btnRef = useRef<HTMLButtonElement>(null)
 
   const fetchNotifs = useCallback(async () => {
-    if (!user) return
+    if (!user?.id) return
     setLoading(true)
     const result: Notif[] = []
 
@@ -85,16 +85,15 @@ export default function NotificationBell() {
       }
     }
 
-    // 2. Pickup scheduled for listings I sold
+    // 2. Pickup scheduled for listings I sold — fetch via seller_id on listings
     const { data: myPickups } = await supabase
       .from('pickups')
-      .select('listing_id, status, scheduled_date, listing:listings!inner(title, seller_id)')
+      .select('listing_id, status, scheduled_date, listing:listings!inner(id, title, seller_id)')
       .eq('status', 'scheduled')
-      .eq('listing.seller_id', user.id)
 
     if (myPickups) {
-      for (const p of myPickups as unknown as Array<{ listing_id: string; status: string; scheduled_date: string | null; listing: { title: string } | null }>) {
-        if (!p.listing) continue
+      for (const p of myPickups as unknown as Array<{ listing_id: string; status: string; scheduled_date: string | null; listing: { id: string; title: string; seller_id: string } | null }>) {
+        if (!p.listing || p.listing.seller_id !== user.id) continue
         result.push({
           id: `pickup-${p.listing_id}`,
           type: 'pickup_scheduled',
@@ -113,7 +112,7 @@ export default function NotificationBell() {
     const unreadCount = result.filter(n => new Date(n.createdAt).getTime() > lastChecked).length
     setUnread(unreadCount)
     setLoading(false)
-  }, [user])
+  }, [user?.id])
 
   useEffect(() => { fetchNotifs() }, [fetchNotifs])
 

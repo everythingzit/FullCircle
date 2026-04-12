@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useMemo } from 'react'
 import { ImagePlus, X } from 'lucide-react'
 import styles from './PhotoUploader.module.css'
 
@@ -11,11 +11,16 @@ interface PhotoUploaderProps {
 
 export default function PhotoUploader({ files, onChange }: PhotoUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null)
-  const previewUrls = files.map(f => URL.createObjectURL(f))
+
+  const previewUrls = useMemo(
+    () => files.map(f => URL.createObjectURL(f)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [files]
+  )
 
   useEffect(() => {
     return () => { previewUrls.forEach(url => URL.revokeObjectURL(url)) }
-  }, [files])
+  }, [previewUrls])
 
   function handleSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(e.target.files ?? [])
