@@ -1,0 +1,23 @@
+.wrapper {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  /* Extra bottom padding on mobile so content clears the fixed tab bar */
+  padding: var(--space-6) var(--page-padding-x) calc(var(--tab-bar-height) + var(--space-6));
+}
+
+.narrow {
+  max-width: 720px;
+}
+
+@media (min-width: 769px) {
+  .wrapper {
+    padding: var(--space-8) var(--page-padding-x-md) var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    padding: var(--space-12) var(--page-padding-x-lg) var(--space-12);
+  }
+}

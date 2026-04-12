@@ -1,0 +1,55 @@
+.heading {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.03em;
+  margin: 0 0 var(--space-8);
+}
+
+@media (max-width: 768px) {
+  .heading { font-size: var(--text-3xl); }
+}
+
+/* Step indicator */
+.stepBar {
+  height: 4px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+
+.stepProgress {
+  height: 100%;
+  background-color: var(--color-yellow);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.stepLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-8);
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-2);
+}
+
+.nextBtn {
+  min-width: 140px;
+}
