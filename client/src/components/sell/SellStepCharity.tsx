@@ -1,6 +1,5 @@
 import { Check } from 'lucide-react'
 import { CHARITIES } from '../../constants/charities'
-import { formatPickupDays } from '../../lib/utils'
 import { TIME_WINDOWS } from './types'
 import type { SellFormState } from './types'
 import styles from './SellStepCharity.module.css'
