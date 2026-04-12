@@ -26,6 +26,7 @@ export type Database = {
           role?: Database['public']['Enums']['user_role']
           created_at?: string
         }
+        Relationships: []
       }
       charities: {
         Row: {
@@ -58,6 +59,7 @@ export type Database = {
           is_active?: boolean
           created_at?: string
         }
+        Relationships: []
       }
       listings: {
         Row: {
@@ -114,6 +116,7 @@ export type Database = {
           pickup_time_window?: string | null
           created_at?: string
         }
+        Relationships: []
       }
       bids: {
         Row: {
@@ -137,6 +140,7 @@ export type Database = {
           amount?: number
           created_at?: string
         }
+        Relationships: []
       }
       donations: {
         Row: {
@@ -160,6 +164,7 @@ export type Database = {
           charity_id?: string
           created_at?: string
         }
+        Relationships: []
       }
       pickups: {
         Row: {
@@ -189,10 +194,46 @@ export type Database = {
           collected_at?: string | null
           created_at?: string
         }
+        Relationships: []
       }
     }
     Views: Record<string, never>
-    Functions: Record<string, never>
+    Functions: {
+      place_bid: {
+        Args: {
+          p_listing_id: string
+          p_bidder_id: string
+          p_amount: number
+        }
+        Returns: undefined
+      }
+      donate_direct: {
+        Args: {
+          p_listing_id: string
+        }
+        Returns: undefined
+      }
+      finalize_listing: {
+        Args: {
+          p_listing_id: string
+        }
+        Returns: undefined
+      }
+      submit_donation: {
+        Args: {
+          p_charity_id: string
+          p_title: string
+          p_description: string
+          p_category: string
+          p_size: string
+          p_condition: string
+          p_photo_urls: string[]
+          p_pickup_day: string | null
+          p_pickup_time_window: string | null
+        }
+        Returns: string
+      }
+    }
     Enums: {
       user_role: 'user' | 'charity_rep'
       item_category: 'tops' | 'bottoms' | 'dresses' | 'outerwear' | 'shoes' | 'accessories' | 'bags' | 'other'
@@ -200,5 +241,6 @@ export type Database = {
       listing_status: 'active' | 'sold' | 'donated' | 'direct_donated'
       pickup_status: 'pending' | 'scheduled' | 'collected'
     }
+    CompositeTypes: Record<string, never>
   }
 }

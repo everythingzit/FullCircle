@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { User, Shirt } from 'lucide-react'
+import { Shirt } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import { useToast } from '../contexts/ToastContext'
-import { CATEGORY_LABELS, CONDITION_LABELS } from '../constants/listings'
+import { CATEGORY_LABELS } from '../constants/listings'
 import { getInitials, formatPrice, formatTimeRemaining } from '../lib/utils'
-import type { ItemCategory, ItemCondition } from '../types'
+import type { ItemCategory } from '../types'
+import type { Database } from '../types/database'
 import PageWrapper from '../components/layout/PageWrapper'
 import Button from '../components/ui/Button'
 import Input from '../components/ui/Input'
@@ -94,11 +95,11 @@ export default function Profile() {
       supabase
         .from('listings')
         .select('id, title, category, size, photo_urls, status, bid_ends_at, current_highest_bid, starting_price')
-        .eq('status', 'sold')
+        .eq('status', 'sold' as Database['public']['Enums']['listing_status'])
         .then(async ({ data: soldListings, error }) => {
           if (error) { addToast('Failed to load won items.', 'error'); setTabLoading(false); return }
           if (!soldListings?.length) { setWon([]); setTabLoading(false); return }
-          const ids = soldListings.map(l => l.id)
+          const ids = (soldListings as ListingRow[]).map(l => l.id)
           const { data: topBids } = await supabase
             .from('bids')
             .select('listing_id, amount, bidder_id')
@@ -243,7 +244,7 @@ function ListingMiniCard({ listing }: { listing: ListingRow }) {
   )
 }
 
-function BidMiniCard({ bid, userId }: { bid: BidRow; userId: string }) {
+function BidMiniCard({ bid, userId: _userId }: { bid: BidRow; userId: string }) {
   const l = bid.listing
   if (!l) return null
   const isLeading = l.current_highest_bid === bid.amount
